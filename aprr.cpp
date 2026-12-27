@@ -183,8 +183,8 @@ vector<Process> SJF_Preemptive(vector<Process> processes) {
             processes[idx].started = true;
         }
 
-        if (last_pid != processes[idx].pid && last_pid != -1) {
-            gantt.push_back({last_pid, last_start, current_time});
+        if (last_pid != processes[idx].pid) {
+            if (last_pid != -1) gantt.push_back({last_pid, last_start, current_time});
             last_start = current_time;
         }
 
@@ -289,8 +289,8 @@ vector<Process> Priority_Preemptive(vector<Process> processes) {
             processes[idx].started = true;
         }
 
-        if (last_pid != processes[idx].pid && last_pid != -1) {
-            gantt.push_back({last_pid, last_start, current_time});
+        if (last_pid != processes[idx].pid) {
+            if (last_pid != -1) gantt.push_back({last_pid, last_start, current_time});
             last_start = current_time;
         }
 
